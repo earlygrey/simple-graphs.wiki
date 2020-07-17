@@ -1,1 +1,4 @@
-Welcome to the simple-graphs wiki!
+
+# Simple Grapshs Wiki
+
+- [Shortest Paths](shortest_paths)
