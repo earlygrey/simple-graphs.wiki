@@ -2,7 +2,7 @@
 
 ## Example
 
-Here we'll try creating a graph of the North America road network [found here](https://www.cs.utah.edu/~lifeifei/SpatialDataset.htm), and find some shortest paths between points. After downloading the files listing the vertices and edges, we'll read them in to create a `Graph` object.
+Here we'll try creating a graph of the North American road network [found here](https://www.cs.utah.edu/~lifeifei/SpatialDataset.htm), and find some shortest paths between points. After downloading the files listing the vertices and edges, we'll read them in to create a `Graph` object.
 
 ### Define the Vertex Objects
 
@@ -92,7 +92,7 @@ System.out.println("Graph has "+graph.size()+" vertices and "+graph.getEdgeCount
 We can now easily find a shortest path from `min` to `max`:
 
 ```java
-path = graph.algorithms().findShortestPath(min, max);
+Path<Vector2> path = graph.algorithms().findShortestPath(min, max);
 System.out.println("The shortest path from "+min+" to "+max+" we found has "+path.size()+" vertices and length "+path.getLength()+".");
 ```
 `The shortest path from (3177.9458, 2191.1619) to (9604.445, 7462.6743) we found has 429 vertices and length 1441993.0.`
@@ -102,12 +102,12 @@ System.out.println("The shortest path from "+min+" to "+max+" we found has "+pat
 Since we didn't specify a heuristic, the shortest path was found using Dijkstra's algorithm - expanding out in all directions until the target vertex is found. Since we're dealing with a graph embedded in the plane, we have extra information and can define a heuristic to allow the search to preferentially expand towards the target vertex (in which case the algorithm is called *a-star*). This can (though not always) result in processing fewer vertices.
 
 ```java
-path = graph.algorithms().findShortestPath(min, max, (Heuristic<Vector2>) (currentNode, targetNode) -> currentNode.dst(targetNode));
+Path<Vector2> path = graph.algorithms().findShortestPath(min, max, (Heuristic<Vector2>) (currentNode, targetNode) -> currentNode.dst(targetNode));
 System.out.println("The shortest path from "+min+" to "+max+" we found has "+path.size()+" vertices and length "+path.getLength()+".");
 ```
 `The shortest path from (3177.9458, 2191.1619) to (9604.445, 7462.6743) we found has 429 vertices and length 1441993.0.`
 
-We can see that the path we found has the same length (it is still optimal). Note that for each vertex we process we need to calculate the distance between it and the target vertex. This results in a lot of extra calculations, so it's only faster if we process far fewer vertices than the search when not providing a heuristic. It's usually best to determine this experimentally for your data.
+We can see that the path we found has the same length (it is still optimal). Note that for each vertex we process we need to calculate the distance between it and the target vertex. This results in a lot of extra calculations, so it's only faster if we process far fewer vertices than the search when not providing a heuristic. It's usually best to determine this experimentally for your structures.
 
 It's important that we choose an *admissable* heuristic, which means that it always returns an estimate which is at most the actual shortest path length from that vertex. If not, the optimality of the path is not guaranteed. For example, if our heuristic returns twice the distance we get
 `The shortest path from (3177.9458, 2191.1619) to (9604.445, 7462.6743) we found has 422 vertices and length 1443012.6.`
