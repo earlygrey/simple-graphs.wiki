@@ -1,5 +1,3 @@
-# Shortest Paths
-
 ## Example
 
 Here we'll try creating a graph of the North American road network [found here](https://www.cs.utah.edu/~lifeifei/SpatialDataset.htm), and find some shortest paths between points. After downloading the files listing the vertices and edges, we'll read them in to create a `Graph` object.
