@@ -1,4 +1,4 @@
 
 # Simple Graphs Wiki
 
-- [Shortest Paths](shortest_paths)
+- [Shortest Paths](Shortest-Paths)
