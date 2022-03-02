@@ -107,7 +107,7 @@ Since we didn't specify a heuristic, the shortest path was found using Dijkstra'
 
 ```java
 AtomicInteger processed = new AtomicInteger();
-Path<Vector2> path = graph.algorithms().findShortestPath(min, max, (currentNode, targetNode) -> currentNode.dst(targetNode), p -> processed.in());
+Path<Vector2> path = graph.algorithms().findShortestPath(min, max, (currentNode, targetNode) -> currentNode.dst(targetNode), p -> processed.incrementAndGet());
 System.out.println("The shortest path from "+min+" to "+max+" we found has "+path.size()+" vertices and length "+path.getLength()+".");
 System.out.println("We processed " + processed.get() + " vertices.");
 ```
